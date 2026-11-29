@@ -1,0 +1,16 @@
+# Feast configuration for the "RAG with Milvus and Feast" notebook.
+project: rag
+provider: local                    # local = file offline store + local online store
+registry: data/registry.db         # metadata about entities / feature views
+online_store:
+  type: milvus                     # Milvus Lite when `path` is set, a server via host/port
+  path: data/online_store.db
+  vector_enabled: true
+  embedding_dim: 384               # all-MiniLM-L6-v2
+  index_type: "FLAT"
+  metric_type: "COSINE"
+offline_store:
+  type: file                       # parquet files, used for point-in-time / historical reads
+entity_key_serialization_version: 3
+auth:
+  type: no_auth

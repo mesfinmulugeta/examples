@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+
+# Secrets
+.env
+
+# Local databases (Milvus Lite, Feast registry/online store)
+*.db
+*.db.lock

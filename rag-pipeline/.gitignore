@@ -1,0 +1,9 @@
+.env
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+data/cache/
+milvus_rag.db
+.milvus_rag.db.lock
+feature_repo/data/
+data/test.jsonl

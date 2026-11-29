@@ -1,0 +1,31 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+feast = {extras = ["milvus"], version = "*"}
+pymilvus = "*"
+milvus-lite = "*"
+pandas = "*"
+pyarrow = "*"
+python-dotenv = "*"
+jupyter = "*"
+ipykernel = "*"
+nbconvert = "*"
+numpy = "<2"
+transformers = "<4.50"
+sentence-transformers = "<4"
+torch = "==2.2.2"
+ujson = "*"
+setuptools = "*"
+environs = "*"
+google-genai = "<1.30"
+marshmallow = "<4"
+pydantic = "==2.10.6"
+huggingface-hub = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.12"
