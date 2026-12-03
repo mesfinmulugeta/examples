@@ -7,6 +7,7 @@ online_store:
   path: data/online_store.db
   vector_enabled: true
   embedding_dim: 384               # all-MiniLM-L6-v2
+  varchar_max_length: 65535        # bytes per non-vector feature (Feast 0.49 fixed this at 512)
   index_type: "FLAT"
   metric_type: "COSINE"
 offline_store:

@@ -39,8 +39,7 @@ EMBEDDING_DIM = 384
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
 # ~400 characters is roughly 80-100 tokens: well inside all-MiniLM-L6-v2's
-# 256-token window. It also fits the VARCHAR(512) limit that Feast's Milvus
-# online store applies to every non-vector feature (see notebook 02).
+# 256-token window.
 CHUNK_SIZE = 400
 CHUNK_OVERLAP = 60
 SUMMARY_MAX_CHARS = 1500
@@ -234,17 +233,6 @@ def build_chunks(
     df = pd.DataFrame(rows)
     df.insert(0, "chunk_id", range(len(df)))
     return df
-
-
-def truncate_utf8(text: str, max_bytes: int = 512) -> str:
-    """Cut ``text`` so its UTF-8 encoding fits in ``max_bytes``.
-
-    Milvus VARCHAR lengths are measured in bytes, so "Łódź" (4 chars) takes 7.
-    """
-    encoded = text.encode("utf-8")
-    if len(encoded) <= max_bytes:
-        return text
-    return encoded[:max_bytes].decode("utf-8", errors="ignore")
 
 
 def text_for_embedding(row) -> str:
