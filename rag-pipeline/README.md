@@ -34,9 +34,10 @@ Run notebook 01 first. It embeds the corpus once (about 3 minutes for the defaul
 result in `data/cache/`, which notebook 02 reuses. Set `MAX_DOCS` in the environment (or in the first cell) to index more
 articles. The full corpus is about 60k chunks.
 
-**Version pins:** this machine is an Intel Mac, and PyTorch publishes no x86-64 macOS wheels after 2.2.2. That forces
-`numpy<2` and `transformers<4.50`, which in turn resolve Feast 0.49 and pymilvus 2.4.9. On Apple Silicon or Linux you can drop
-those pins from the `Pipfile` and use current versions.
+**Versions:** the `Pipfile` targets current releases: PyTorch 2.15, Feast 0.68, pymilvus 3.0 (Milvus Lite 3.2), NumPy 2.5,
+transformers 5 and sentence-transformers 6. PyTorch publishes no x86-64 macOS wheels after 2.2.2, so these versions need
+Apple Silicon, Linux or Windows. On an Intel Mac, use the earlier `Pipfile` pins (`torch==2.2.2`, `numpy<2`,
+`transformers<4.50`, `sentence-transformers<4`), which resolve Feast 0.49 and pymilvus 2.4.9.
 
 ## The data model: why `state`, `sentence_chunks`, `wiki_summary`...?
 
@@ -74,9 +75,11 @@ The rule of thumb: start with `id + text + vector`. Add **metadata** when you ne
   fetched through the same API.
 - **The online store is swappable** (Milvus, pgvector, Elasticsearch, Qdrant...) via `feature_store.yaml`, with no changes to
   application code.
-- The costs are an extra abstraction layer and a narrower vector API. In Feast 0.49, `retrieve_online_documents_v2` has no
-  Milvus filters or grouping, so notebook 02 over-fetches and filters in pandas. Feast also creates every scalar feature as
-  `VARCHAR(512)`, so summaries are trimmed to 512 bytes. Integers come back as strings.
+- The costs are an extra abstraction layer and a narrower vector API. `retrieve_online_documents_v2` supports metadata
+  `filters` (`ComparisonFilter` / `CompoundFilter`, run inside Milvus), but has no grouping or hybrid search, so notebook 02
+  still over-fetches and de-duplicates per article in pandas. Feast stores every scalar feature as a Milvus `VARCHAR` (length set by
+  `varchar_max_length`), so numeric range filters compare text. In Feast 0.68 the `chunk_id` entity column of a multi-row
+  search result is not aligned with the feature columns, so notebook 02 rebuilds it from `doc_id` and `chunk_index`.
 
 Many teams start with Milvus directly, then add Feast when several models or teams need the same data, or when offline
 evaluation and serving must stay consistent.

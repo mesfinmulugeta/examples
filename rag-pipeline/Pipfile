@@ -4,7 +4,7 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
-feast = {extras = ["milvus"], version = "*"}
+feast = {extras = ["milvus"], version = ">=0.68"}
 pymilvus = "*"
 milvus-lite = "*"
 pandas = "*"
@@ -13,16 +13,16 @@ python-dotenv = "*"
 jupyter = "*"
 ipykernel = "*"
 nbconvert = "*"
-numpy = "<2"
-transformers = "<4.50"
-sentence-transformers = "<4"
-torch = "==2.2.2"
+numpy = ">=2"
+transformers = ">=5"
+sentence-transformers = "*"
+torch = ">=2.15"
 ujson = "*"
 setuptools = "*"
 environs = "*"
-google-genai = "<1.30"
-marshmallow = "<4"
-pydantic = "==2.10.6"
+google-genai = "*"
+marshmallow = "*"
+pydantic = "*"
 huggingface-hub = "*"
 
 [dev-packages]
